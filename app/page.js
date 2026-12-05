@@ -1,4 +1,4 @@
-mport Link from "next/link";
+import Link from "next/link";
 import { EMAIL, PHONES, LINKEDIN } from "./site";
 
 const nav = [
@@ -35,7 +35,7 @@ export default function Home() {
         <div className="wrap">
           <nav aria-label="Main">
             <a className="brand" href="#top">
-              <img className="brand-mark" src="/mark-light.png" alt="" />
+              <img className="brand-mark" src="/team/mark-light.png" alt="" />
               SpiritWolf Technologies
             </a>
             <ul>
@@ -55,7 +55,7 @@ export default function Home() {
               <a className="btn" href="/atlas">Meet Atlas</a>
               <a className="btn ghost" href="#about">About us</a>
             </div>
-            <img className="wolf" src="/logo-light.png" alt="SpiritWolf Technologies logo: a wolf head inside a circle" />
+            <img className="wolf" src="/team/logo-light.png" alt="SpiritWolf Technologies logo: a wolf head inside a circle" />
           </div>
         </div>
       </header>

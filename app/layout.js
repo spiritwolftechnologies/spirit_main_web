@@ -3,18 +3,18 @@ import "./globals.css";
 
 const head = localFont({
   src: [
-    { path: "./fonts/bricolage-grotesque-latin-500-normal.woff2", weight: "500" },
-    { path: "./fonts/bricolage-grotesque-latin-700-normal.woff2", weight: "700" },
-    { path: "./fonts/bricolage-grotesque-latin-800-normal.woff2", weight: "800" },
+    { path: "../fonts/bricolage-grotesque-latin-500-normal.woff2", weight: "500" },
+    { path: "../fonts/bricolage-grotesque-latin-700-normal.woff2", weight: "700" },
+    { path: "../fonts/bricolage-grotesque-latin-800-normal.woff2", weight: "800" },
   ],
   variable: "--font-head",
   display: "swap",
 });
 const body = localFont({
   src: [
-    { path: "./fonts/hanken-grotesk-latin-400-normal.woff2", weight: "400" },
-    { path: "./fonts/hanken-grotesk-latin-500-normal.woff2", weight: "500" },
-    { path: "./fonts/hanken-grotesk-latin-600-normal.woff2", weight: "600" },
+    { path: "../fonts/hanken-grotesk-latin-400-normal.woff2", weight: "400" },
+    { path: "../fonts/hanken-grotesk-latin-500-normal.woff2", weight: "500" },
+    { path: "../fonts/hanken-grotesk-latin-600-normal.woff2", weight: "600" },
   ],
   variable: "--font-body",
   display: "swap",
