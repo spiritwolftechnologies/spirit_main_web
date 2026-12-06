@@ -37,7 +37,7 @@ const team = [
   },
   {
     name: "M. Niranjan Reddy",
-    role: "Chief Operating Officer (COO) & Co-founder",
+    role: "Chief Operating Officer (COO) & Co-Founder",
     photo: "/team/niranjan-reddy.jpg",
     bio: [
       "Drives day-to-day operations, execution and customer success. A problem solver across software engineering, data analytics and operations.",
