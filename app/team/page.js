@@ -37,7 +37,7 @@ const team = [
   },
   {
     name: "M. Niranjan Reddy",
-    role: "Chief Operating Officer (COO)",
+    role: "Chief Operating Officer (COO) & Co-founder",
     photo: "/team/niranjan-reddy.jpg",
     bio: [
       "Drives day-to-day operations, execution and customer success. A problem solver across software engineering, data analytics and operations.",
@@ -56,7 +56,7 @@ const team = [
     role: "AI/ML Engineer",
     photo: "/team/harshit-sai-s.jpg",
     bio: [
-      "AI/ML engineer and Computer Science student at Nitte Meenakshi Institute of Technology, building AI-powered applications.",
+      "Building innovative, AI-powered applications through applied Machine Learning and Artificial Intelligence.",
     ],
   },
   // Add more people here:
