@@ -35,11 +35,7 @@ export default function Atlas() {
     <>
       <header className="hero">
         <div className="wrap">
-          <nav aria-label="Main">
-            <Link className="brand" href="/">
-              <img className="brand-mark" src="/team/mark-light.png" alt="" />
-              SpiritWolf Technologies
-            </Link>
+          <nav aria-label="Main">   
             <ul>
               <li><a href="#about">About</a></li>
               <li><Link href="/team">Team</Link></li>
