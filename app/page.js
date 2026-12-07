@@ -85,12 +85,8 @@ export default function Home() {
 
           {/* HERO CONTENT */}
           <div className="hero-grid" id="top">
-            <div>
-
-              <h1>
-                We reimagine what’s possible with technology.
-              </h1>
-
+            <h1>We reimagine what’s possible with technology.</h1>
+            <div className="hero-copy">
               <p>
                 SpiritWolf Technologies is an AI-based technology
                 company building intelligent solutions that help
