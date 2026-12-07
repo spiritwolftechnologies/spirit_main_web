@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { EMAIL, PHONES, LINKEDIN } from "../site";
 import CurrentYear from "../current-year";
@@ -9,9 +10,6 @@ export const metadata = {
   description: "The people behind SpiritWolf Technologies.",
 };
 
-// The first person is shown as the featured leader; everyone after is shown in a grid.
-// photo: put an image in /public/team and use e.g. "/team/jane.jpg" (null shows initials).
-// bio: an array of paragraphs.
 const team = [
   {
     name: "Sagnik Dutta",
@@ -46,7 +44,7 @@ const team = [
     ],
   },
   {
-    name: "Ruth", // add her surname here if you want it shown
+    name: "Ruth",
     role: "Strategy and Business Analysis Associate",
     photo: "/team/ruth.jpg",
     bio: [
@@ -72,17 +70,29 @@ const nav = [
   ["Contact", "/#contact"],
 ];
 
-const initials = (name) =>
-  name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+function getInitials(name) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+}
 
-function Avatar({ m, large }) {
+function Avatar({ member, large = false }) {
   return (
     <div className={large ? "avatar lg" : "avatar"}>
-      {m.photo ? (
+      {member.photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={m.photo} alt={`Portrait of ${m.name}`} />
+        <img
+          src={member.photo}
+          alt={`Portrait of ${member.name}`}
+          loading="lazy"
+        />
       ) : (
-        <span aria-hidden="true">{initials(m.name)}</span>
+        <span aria-hidden="true">
+          {getInitials(member.name)}
+        </span>
       )}
     </div>
   );
@@ -90,15 +100,21 @@ function Avatar({ m, large }) {
 
 export default function Team() {
   const [lead, ...others] = team;
+
   return (
     <>
       <header className="hero">
         <div className="wrap">
           <nav className="site-nav" aria-label="Main">
             <Link className="brand" href="/">
-              <img className="brand-mark" src="/team/mark-light.png" alt="" />
+              <img
+                className="brand-mark"
+                src="/team/mark-light.png"
+                alt=""
+              />
               SpiritWolf Technologies
             </Link>
+
             <ul>
               {nav.map(([label, href]) => (
                 <li key={href}>
@@ -108,11 +124,13 @@ export default function Team() {
             </ul>
             <MobileMenu items={nav} />
           </nav>
+
           <div className="team-hero">
             <h1>Meet our team.</h1>
             <p>
-              The people behind SpiritWolf Technologies, building intelligent solutions with
-              practical intelligence and purposeful execution.
+              The people behind SpiritWolf Technologies, building
+              intelligent solutions with practical intelligence
+              and purposeful execution.
             </p>
           </div>
         </div>
@@ -121,42 +139,67 @@ export default function Team() {
       <main>
         <section>
           <div className="wrap">
-            <article className="founder">
-              <Avatar m={lead} large />
-              <div>
-                <h2>{lead.name}</h2>
-                <p className="role">{lead.role}</p>
-                {lead.bio.map((p, i) => (
-                  <p className="bio" key={i}>{p}</p>
-                ))}
-              </div>
-            </article>
+
+            {lead && (
+              <article className="founder">
+                <Avatar member={lead} large />
+
+                <div>
+                  <h2>{lead.name}</h2>
+                  <p className="role">{lead.role}</p>
+
+                  {lead.bio.map((paragraph, index) => (
+                    <p className="bio" key={index}>
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </article>
+            )}
 
             {others.length > 0 && (
               <ul className="team">
-                {others.map((m, i) => (
-                  <li key={i}>
-                    <Avatar m={m} />
-                    <h3>{m.name}</h3>
-                    <p className="role">{m.role}</p>
-                    {m.bio.map((p, j) => (
-                      <p className="bio" key={j}>{p}</p>
+                {others.map((member) => (
+                  <li key={member.name}>
+                    <Avatar member={member} />
+
+                    <h3>{member.name}</h3>
+
+                    <p className="role">
+                      {member.role}
+                    </p>
+
+                    {member.bio.map((paragraph, index) => (
+                      <p className="bio" key={index}>
+                        {paragraph}
+                      </p>
                     ))}
                   </li>
                 ))}
               </ul>
             )}
+
           </div>
         </section>
 
         <section className="contact" id="contact">
           <div className="wrap">
             <h2>Want to work with the pack?</h2>
-            <p>Whether you have a project, an idea or want to join us, we would like to hear from you.</p>
+
+            <p>
+              Whether you have a project, an idea or want to join us,
+              we would like to hear from you.
+            </p>
+
             <div className="contact-lines">
-              <a className="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <a className="mail" href={`mailto:${EMAIL}`}>
+                {EMAIL}
+              </a>
+
               {PHONES.map(([label, tel]) => (
-                <a className="mail" key={tel} href={`tel:${tel}`}>{label}</a>
+                <a className="mail" key={tel} href={`tel:${tel}`}>
+                  {label}
+                </a>
               ))}
             </div>
           </div>
@@ -168,7 +211,15 @@ export default function Team() {
           <span>© <CurrentYear /> SpiritWolf Technologies. All rights reserved.</span>
           <div className="footer-links">
             <Link href="/">Back to main site</Link>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="SpiritWolf Technologies on LinkedIn">LinkedIn</a>
+
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SpiritWolf Technologies on LinkedIn"
+            >
+              LinkedIn
+            </a>
           </div>
         </div>
       </footer>
