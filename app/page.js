@@ -35,7 +35,7 @@ export default function Home() {
         <div className="wrap">
           <nav aria-label="Main">
             <a className="brand" href="#top">
-              <img className="brand-mark" src="/team/mark-light.png" alt="" />
+              <img className="brand-mark" src="/mark-light.png" alt="" />
               SpiritWolf Technologies
             </a>
             <ul>
