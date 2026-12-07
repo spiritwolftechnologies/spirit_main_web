@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { EMAIL, PHONES, LINKEDIN } from "../site";
+import CurrentYear from "../current-year";
+import MobileMenu from "../mobile-menu";
 import "./atlas.css";
 
 export const metadata = {
@@ -25,6 +27,15 @@ const trail = [
   ["Determine your next move", "Receive structured insights and strategic recommendations to help you weigh your options and decide how to move forward."],
 ];
 
+const nav = [
+  ["About", "#about"],
+  ["Team", "/team"],
+  ["The problem", "#problem"],
+  ["How it works", "#how"],
+  ["Success stories", "#stories"],
+  ["Contact", "#contact"],
+];
+
 // Customer success stories. Add ONLY real, approved stories here; the section shows
 // them automatically and hides the "coming soon" card once the list is not empty.
 // { name: "Founder or company", role: "Their role", challenge: "One line", outcome: "One line", quote: "Optional quote they approved" }
@@ -35,15 +46,15 @@ export default function Atlas() {
     <>
       <header className="hero">
         <div className="wrap">
-          <nav aria-label="Main">   
+          <nav className="site-nav" aria-label="Main">
             <ul>
-              <li><a href="#about">About</a></li>
-              <li><Link href="/team">Team</Link></li>
-              <li><a href="#problem">The problem</a></li>
-              <li><a href="#how">How it works</a></li>
-              <li><a href="#stories">Success stories</a></li>
-              <li><a href="#contact">Contact</a></li>
+              {nav.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
             </ul>
+            <MobileMenu items={nav} />
           </nav>
           <div className="hero-grid">
             <div>
@@ -182,7 +193,7 @@ export default function Atlas() {
 
       <footer>
         <div className="wrap">
-          <span>© {new Date().getFullYear()} SpiritWolf Technologies. All rights reserved.</span>
+          <span>© <CurrentYear /> SpiritWolf Technologies. All rights reserved.</span>
           <div className="footer-links">
             <Link href="/">Back to main site</Link>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="SpiritWolf Technologies on LinkedIn">LinkedIn</a>

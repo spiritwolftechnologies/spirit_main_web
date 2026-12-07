@@ -1,6 +1,8 @@
 
 import Link from "next/link";
 import { EMAIL, PHONES, LINKEDIN } from "./site";
+import CurrentYear from "./current-year";
+import MobileMenu from "./mobile-menu";
 
 const nav = [
   ["About", "#about"],
@@ -34,9 +36,9 @@ export default function Home() {
     <>
       <header className="hero">
         <div className="wrap">
-          <nav aria-label="Main">
+          <nav className="site-nav" aria-label="Main">
             <a className="brand" href="#top">
-              <img className="brand-mark" src="/mark-light.png" alt="" />
+              <img className="brand-mark" src="/team/mark-light.png" alt="" />
               SpiritWolf Technologies
             </a>
 
@@ -47,6 +49,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <MobileMenu items={nav} />
           </nav>
 
           <div className="hero-grid" id="top">
@@ -190,7 +193,7 @@ export default function Home() {
       <footer>
         <div className="wrap">
           <span>
-            © {new Date().getFullYear()} SpiritWolf Technologies. All rights reserved.
+            © <CurrentYear /> SpiritWolf Technologies. All rights reserved.
           </span>
 
           <div className="footer-links">

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { EMAIL, PHONES, LINKEDIN } from "../site";
+import CurrentYear from "../current-year";
+import MobileMenu from "../mobile-menu";
 import "./team.css";
 
 export const metadata = {
@@ -63,6 +65,13 @@ const team = [
   // { name: "Full Name", role: "Role title", photo: "/team/name.jpg", bio: ["Short bio."] },
 ];
 
+const nav = [
+  ["About", "/#about"],
+  ["Atlas", "/atlas"],
+  ["Team", "/team"],
+  ["Contact", "/#contact"],
+];
+
 const initials = (name) =>
   name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
 
@@ -85,17 +94,19 @@ export default function Team() {
     <>
       <header className="hero">
         <div className="wrap">
-          <nav aria-label="Main">
+          <nav className="site-nav" aria-label="Main">
             <Link className="brand" href="/">
               <img className="brand-mark" src="/team/mark-light.png" alt="" />
               SpiritWolf Technologies
             </Link>
             <ul>
-              <li><Link href="/#about">About</Link></li>
-              <li><Link href="/atlas">Atlas</Link></li>
-              <li><Link href="/team">Team</Link></li>
-              <li><Link href="/#contact">Contact</Link></li>
+              {nav.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
             </ul>
+            <MobileMenu items={nav} />
           </nav>
           <div className="team-hero">
             <h1>Meet our team.</h1>
@@ -154,7 +165,7 @@ export default function Team() {
 
       <footer>
         <div className="wrap">
-          <span>© {new Date().getFullYear()} SpiritWolf Technologies. All rights reserved.</span>
+          <span>© <CurrentYear /> SpiritWolf Technologies. All rights reserved.</span>
           <div className="footer-links">
             <Link href="/">Back to main site</Link>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="SpiritWolf Technologies on LinkedIn">LinkedIn</a>
