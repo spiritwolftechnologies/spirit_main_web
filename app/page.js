@@ -68,14 +68,21 @@ const commitments = [
 export default function Home() {
   return (
     <>
-      {/* HERO SECTION */}
+      {/* HEADER */}
       <header className="hero">
         <div className="wrap">
+
+          {/* NAVIGATION */}
           <nav aria-label="Main navigation">
+
             <Link className="brand" href="/">
-              <img className="brand-mark"src="/mark-light.png"
-                alt=""/>
-              SpiritWolf Technologies
+              <img
+                className="brand-mark"
+                src="/team/mark-light.png"
+                alt="SpiritWolf Technologies logo"
+              />
+
+              <span>SpiritWolf Technologies</span>
             </Link>
 
             <ul>
@@ -85,10 +92,13 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+
           </nav>
 
+          {/* HERO CONTENT */}
           <div className="hero-grid" id="top">
             <div>
+
               <h1>
                 We reimagine what’s possible with technology.
               </h1>
@@ -101,6 +111,7 @@ export default function Home() {
               </p>
 
               <div className="hero-actions">
+
                 <Link className="btn" href="/atlas">
                   Meet Atlas
                 </Link>
@@ -108,17 +119,22 @@ export default function Home() {
                 <Link className="btn ghost" href="#about">
                   About us
                 </Link>
+
               </div>
+
             </div>
           </div>
+
         </div>
       </header>
 
       {/* MAIN CONTENT */}
       <main>
-        {/* ABOUT SECTION */}
+
+        {/* ABOUT */}
         <section id="about">
           <div className="wrap narrow">
+
             <h2 className="lead">
               Intelligence for businesses that need to move forward
               with confidence.
@@ -138,12 +154,14 @@ export default function Home() {
               and grow, and we are building solutions for a more
               informed, connected and intelligent business landscape.
             </p>
+
           </div>
         </section>
 
-        {/* FOCUS SECTION */}
+        {/* OUR FOCUS */}
         <section className="band" id="focus">
           <div className="wrap">
+
             <h2 className="lead">Where we work</h2>
 
             <p className="sub">
@@ -151,19 +169,23 @@ export default function Home() {
             </p>
 
             <div className="services">
+
               {focus.map(([title, text]) => (
                 <article className="svc" key={title}>
                   <h3>{title}</h3>
                   <p>{text}</p>
                 </article>
               ))}
+
             </div>
+
           </div>
         </section>
 
         {/* WHAT WE DELIVER */}
         <section id="offer">
           <div className="wrap">
+
             <h2 className="lead">What we deliver</h2>
 
             <p className="sub">
@@ -173,19 +195,23 @@ export default function Home() {
             </p>
 
             <div className="pack">
+
               {offer.map(([title, text]) => (
                 <article key={title}>
                   <h3>{title}</h3>
                   <p>{text}</p>
                 </article>
               ))}
+
             </div>
+
           </div>
         </section>
 
-        {/* ATLAS SECTION */}
+        {/* ATLAS */}
         <section className="band" id="atlas">
           <div className="wrap">
+
             <h2 className="lead">
               Meet Atlas: your idea deserves clarity.
             </h2>
@@ -202,28 +228,34 @@ export default function Home() {
                 Explore Atlas
               </Link>
             </p>
+
           </div>
         </section>
 
-        {/* COMMITMENTS SECTION */}
+        {/* HOW WE WORK */}
         <section id="commitments">
           <div className="wrap">
+
             <h2 className="lead">How we work</h2>
 
             <div className="pack">
+
               {commitments.map(([title, text]) => (
                 <article key={title}>
                   <h3>{title}</h3>
                   <p>{text}</p>
                 </article>
               ))}
+
             </div>
+
           </div>
         </section>
 
-        {/* CONTACT SECTION */}
+        {/* CONTACT */}
         <section className="contact" id="contact">
           <div className="wrap">
+
             <h2>
               We don’t just build technology. We reimagine what’s
               possible with it.
@@ -235,6 +267,7 @@ export default function Home() {
             </p>
 
             <div className="contact-lines">
+
               <a
                 className="mail"
                 href={`mailto:${EMAIL}`}
@@ -251,20 +284,25 @@ export default function Home() {
                   {label}
                 </a>
               ))}
+
             </div>
+
           </div>
         </section>
+
       </main>
 
       {/* FOOTER */}
       <footer>
         <div className="wrap">
+
           <span>
             © {new Date().getFullYear()} SpiritWolf Technologies.
             All rights reserved.
           </span>
 
           <div className="footer-links">
+
             <span>
               Practical intelligence, purposeful execution.
             </span>
@@ -277,9 +315,12 @@ export default function Home() {
             >
               LinkedIn
             </a>
+
           </div>
+
         </div>
       </footer>
     </>
   );
 }
+
