@@ -54,9 +54,6 @@ export default function Home() {
               </p>
               <a className="btn" href="/atlas">Meet Atlas</a>
               <a className="btn ghost" href="#about">About us</a>
-            </div>
-            <img className="wolf" src="/team/logo-light.png" alt="SpiritWolf Technologies logo: a wolf head inside a circle" />
-          </div>
         </div>
       </header>
 
