@@ -264,7 +264,7 @@ export default function Home() {
                   className="mail"
                   key={tel}
                   href={`tel:${tel}`}
-                >Contract-
+                >Contact-
                   {label}
                 </a>
               ))}
