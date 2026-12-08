@@ -182,9 +182,9 @@ export default function Atlas() {
             <h2>Ready to see where your idea stands?</h2>
             <p>Tell us about your business and we will show you how Atlas can help. We reply within two working days.</p>
             <div className="contact-lines">
-              <a className="mail" href={`mailto:${EMAIL}?subject=Atlas`}>{EMAIL}</a>
+              <a className="mail" href={`mailto:${EMAIL}?subject=Atlas`}>Email-{EMAIL}</a>
               {PHONES.map(([label, tel]) => (
-                <a className="mail" key={tel} href={`tel:${tel}`}>{label}</a>
+                <a className="mail" key={tel} href={`tel:${tel}`}>Contract-{label}</a>
               ))}
             </div>
           </div>
