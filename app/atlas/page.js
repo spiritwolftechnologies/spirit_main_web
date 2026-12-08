@@ -184,7 +184,7 @@ export default function Atlas() {
             <div className="contact-lines">
               <a className="mail" href={`mailto:${EMAIL}?subject=Atlas`}>Email-{EMAIL}</a>
               {PHONES.map(([label, tel]) => (
-                <a className="mail" key={tel} href={`tel:${tel}`}>Contract-{label}</a>
+                <a className="mail" key={tel} href={`tel:${tel}`}>Contact-{label}</a>
               ))}
             </div>
           </div>
