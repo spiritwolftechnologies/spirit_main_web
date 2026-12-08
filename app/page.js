@@ -255,7 +255,7 @@ export default function Home() {
               <a
                 className="mail"
                 href={`mailto:${EMAIL}`}
-              >
+              >Email-
                 {EMAIL}
               </a>
 
@@ -264,7 +264,7 @@ export default function Home() {
                   className="mail"
                   key={tel}
                   href={`tel:${tel}`}
-                >
+                >Contract-
                   {label}
                 </a>
               ))}
